@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรโมชั่นสุดคุ้ม - ร้านค้าเกิดลาภ</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ตั้งค่าโทนสีฟ้า - ขาว สะอาดตา ทันสมัย */
+        :root {
+            --primary-blue: #1E6BB8;     /* สีฟ้าน้ำเงินหลัก */
+            --dark-blue: #12457A;        /* สีฟ้าเข้ม สำหรับไล่เฉดและส่วนท้าย */
+            --light-blue: #3A8DDE;       /* สีฟ้าสว่าง สำหรับ Hover */
+            --sky-accent: #E3F2FD;       /* สีฟ้าอ่อนพาสเทล สำหรับกล่องไฮไลท์ */
+            --border-blue: #BBDEFB;      /* สีเส้นขอบฟ้าอ่อน */
+            --bg-main: #F4F9FD;          /* สีพื้นหลังขาวอมฟ้าสบายตา */
+            --card-white: #FFFFFF;       /* สีขาวบริสุทธิ์สำหรับกล่องข้อมูล */
+            --text-dark: #1F2937;        /* สีตัวอักษรหลัก */
+            --text-muted: #64748B;       /* สีตัวอักษรรอง */
+            --promo-red: #E11D48;        /* สีป้ายส่วนลดเด่นชัด */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ส่วนหัวเว็บไซต์ (Header) */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #7CC4FA;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.15);
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-area p {
+            font-size: 0.85rem;
+            color: #D6EBFF;
+        }
+
+        /* เมนูนำทาง */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #FFFFFF;
+            color: var(--primary-blue);
+        }
+
+        /* แถบหัวข้อหน้าโปรโมชั่น */
+        .page-header {
+            background: linear-gradient(to right, var(--sky-accent), #FFFFFF);
+            padding: 35px 5%;
+            border-bottom: 2px solid var(--border-blue);
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* โครงสร้างหลัก แบ่งซ้าย (โปรโมชั่น) และ ขวา (ตะกร้า + กรอบข้อมูล) */
+        .main-container {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        /* ฝั่งซ้าย: เนื้อหาโปรโมชั่น (70%) */
+        .promo-section {
+            flex: 7;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            border-left: 5px solid var(--primary-blue);
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* แถบคูปองส่วนลด */
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .coupon-card {
+            background: var(--card-white);
+            border: 2px dashed var(--primary-blue);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(30, 107, 184, 0.06);
+        }
+
+        .coupon-info h4 {
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .coupon-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn-copy-code {
+            background-color: var(--sky-accent);
+            color: var(--dark-blue);
+            border: 1px solid var(--primary-blue);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-copy-code:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        /* การ์ดชุดสินค้าโปรโมชั่น */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .promo-card {
+            background: var(--card-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+            border: 1px solid var(--border-blue);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(30, 107, 184, 0.16);
+            border-color: var(--primary-blue);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--promo-red);
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(225, 29, 72, 0.3);
+        }
+
+        .promo-img-box {
+            width: 100%;
+            height: 195px;
+            background-color: var(--sky-accent);
+            overflow: hidden;
+        }
+
+        .promo-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .promo-card:hover .promo-img-box img {
+            transform: scale(1.05);
+        }
+
+        .promo-info {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .promo-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .promo-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .promo-price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .old-price {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            text-decoration: line-through;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--light-blue);
+        }
+
+        /* ฝั่งขวา: แถบด้านข้าง (30%) ประกอบด้วย ตะกร้าสินค้า และ กรอบข้อมูล */
+        .right-sidebar {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar-box {
+            background: var(--card-white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+            border: 1px solid var(--border-blue);
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .sidebar-box h3 {
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--sky-accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ส่วนตะกร้าสินค้าด้านขวา */
+        .cart-badge {
+            background-color: var(--sky-accent);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-blue);
+        }
+
+        .cart-items-list {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-blue);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 7px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            padding-top: 10px;
+            border-top: 2px solid var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            color: #FFFFFF;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(30, 107, 184, 0.25);
+        }
+
+        .btn-checkout:hover {
+            filter: brightness(1.06);
+        }
+
+        /* ส่วนกรอบข้อมูลร้านค้าด้านขวา */
+        .info-list {
+            list-style: none;
+            font-size: 0.92rem;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .info-highlight {
+            background-color: var(--sky-accent);
+            border: 1px solid var(--border-blue);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--dark-blue);
+            margin-top: 10px;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer) */
+        footer {
+            background-color: var(--dark-blue);
+            color: #E3F2FD;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            border-top: 4px solid #7CC4FA;
+            font-size: 0.9rem;
+        }
+
+        /* รองรับหน้าจอมือถือ */
+        @media (max-width: 850px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .right-sidebar {
+                width: 100%;
+                position: static;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header>
+        <div class="logo-area">
+            <h1>🛍️ ร้านค้าเกิดลาภ</h1>
+            <p>ศูนย์รวมสินค้าคุณภาพ ราคาเป็นกันเอง บริการประทับใจ</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html">สินค้าทั้งหมด</a></li>
+                <li><a href="promotions.html" class="active">โปรโมชั่น</a></li>
+                <li><a href="contact.html">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- แถบหัวข้อหน้าโปรโมชั่น -->
+    <section class="page-header">
+        <h2>🎉 โปรโมชั่นพิเศษประจำเดือน</h2>
+        <p>รวมดีลสุดคุ้ม ชุดสินค้าจัดเซตราคาประหยัด และคูปองส่วนลดสำหรับลูกค้าคนสำคัญ</p>
+    </section>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <div class="main-container">
+        
+        <!-- ฝั่งซ้าย: คูปองและสินค้าโปรโมชั่น -->
+        <main class="promo-section">
+            
+            <!-- ส่วนที่ 1: คูปองส่วนลด -->
+            <h3 class="section-title">🎟️ คูปองส่วนลดพิเศษ (คลิกเพื่อคัดลอกโค้ด)</h3>
+            <div class="coupon-grid">
+                <div class="coupon-card">
+                    <div class="coupon-info">
+                        <h4>ลดทันที 50 บาท</h4>
+                        <p>เมื่อสั่งซื้อครบ 500 บาทขึ้นไป</p>
+                    </div>
+                    <button class="btn-copy-code" onclick="copyCode('KERDLAP50')">โค้ด: KERDLAP50</button>
+                </div>
+
+                <div class="coupon-card">
+                    <div class="coupon-info">
+                        <h4>ส่งฟรีทั่วประเทศ</h4>
+                        <p>สำหรับลูกค้าใหม่สั่งซื้อครั้งแรก</p>
+                    </div>
+                    <button class="btn-copy-code" onclick="copyCode('FREESHIP')">โค้ด: FREESHIP</button>
+                </div>
+            </div>
+
+            <!-- ส่วนที่ 2: ชุดสินค้าจัดโปรโมชั่น -->
+            <h3 class="section-title">🔥 ชุดสินค้าจัดเซตราคาสุดคุ้ม</h3>
+            <div class="promo-grid">
+                
+                <!-- โปรโมชั่น 1 -->
+                <div class="promo-card">
+                    <span class="discount-badge">ประหยัด ฿65</span>
+                    <div class="promo-img-box">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80" alt="ชุดคู่ครัวสุดคุ้ม">
+                    </div>
+                    <div class="promo-info">
+                        <div>
+                            <h4 class="promo-title">เซตคู่ครัว: ข้าวหอมมะลิ 5 กก. + ชุดเครื่องปรุง</h4>
+                            <p class="promo-desc">จับคู่ข้าวหอมมะลิใหม่พร้อมเครื่องเทศปรุงรสครบชุด</p>
+                        </div>
+                        <div>
+                            <div class="price-row">
+                                <span class="promo-price">฿205</span>
+                                <span class="old-price">฿270</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart('เซตคู่ครัวสุดคุ้ม (ข้าว+เครื่องปรุง)', 205)">
+                                🛒 รับโปรโมชั่นนี้
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- โปรโมชั่น 2 -->
+                <div class="promo-card">
+                    <span class="discount-badge">ลด 20%</span>
+                    <div class="promo-img-box">
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" alt="เซตดูแลผิวและสุขภาพ">
+                    </div>
+                    <div class="promo-info">
+                        <div>
+                            <h4 class="promo-title">เซตดูแลผิว: ครีมบำรุงสูตรชุ่มชื้น 2 กระปุก</h4>
+                            <p class="promo-desc">ซื้อคู่ถูกกว่า บำรุงผิวเนียนนุ่มชุ่มชื้นยาวนาน</p>
+                        </div>
+                        <div>
+                            <div class="price-row">
+                                <span class="promo-price">฿238</span>
+                                <span class="old-price">฿298</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart('เซตครีมบำรุงสูตรชุ่มชื้น 2 กระปุก', 238)">
+                                🛒 รับโปรโมชั่นนี้
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- โปรโมชั่น 3 -->
+                <div class="promo-card">
+                    <span class="discount-badge">ซื้อ 2 แถม 1</span>
+                    <div class="promo-img-box">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80" alt="โปรขนมคุกกี้เนยสด">
+                    </div>
+                    <div class="promo-info">
+                        <div>
+                            <h4 class="promo-title">โปรปาร์ตี้: คุกกี้เนยสด 3 กล่องสุดคุ้ม</h4>
+                            <p class="promo-desc">ซื้อ 2 กล่อง แถมฟรีทันทีอีก 1 กล่อง อร่อยคุ้มยกแก๊ง</p>
+                        </div>
+                        <div>
+                            <div class="price-row">
+                                <span class="promo-price">฿130</span>
+                                <span class="old-price">฿195</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart('โปรคุกกี้เนยสด 3 กล่อง (ซื้อ 2 แถม 1)', 130)">
+                                🛒 รับโปรโมชั่นนี้
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- โปรโมชั่น 4 -->
+                <div class="promo-card">
+                    <span class="discount-badge">ประหยัด ฿80</span>
+                    <div class="promo-img-box">
+                        <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=500&q=80" alt="ชุดช่างประจำบ้าน">
+                    </div>
+                    <div class="promo-info">
+                        <div>
+                            <h4 class="promo-title">เซตช่างประจำบ้าน: ค้อนหงอน + ชุดเครื่องมือ</h4>
+                            <p class="promo-desc">อุปกรณ์ซ่อมแซมบ้านพื้นฐาน ครบจบในชุดเดียว</p>
+                        </div>
+                        <div>
+                            <div class="price-row">
+                                <span class="promo-price">฿290</span>
+                                <span class="old-price">฿370</span>
+                            </div>
+                            <button class="btn-add-cart" onclick="addToCart('เซตช่างประจำบ้านสุดคุ้ม', 290)">
+                                🛒 รับโปรโมชั่นนี้
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ฝั่งขวา: ตะกร้าสินค้า และ กรอบข้อมูลร้านค้า -->
+        <aside class="right-sidebar">
+            
+            <!-- กล่องที่ 1: รูปตะกร้าเพิ่มสินค้า -->
+            <div class="sidebar-box">
+                <h3>
+                    <span>🛒 ตะกร้าสินค้าของคุณ</span>
+                    <span class="cart-badge" id="cart-count">0 ชิ้น</span>
+                </h3>
+                
+                <div class="cart-items-list" id="cart-items">
+                    <p style="color: #94A3B8; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</p>
+                </div>
+
+                <div class="cart-total">
+                    <span>ยอดรวมทั้งหมด:</span>
+                    <span id="cart-total-price">฿0</span>
+                </div>
+
+                <button class="btn-checkout" onclick="checkout()">สั่งซื้อสินค้า</button>
+            </div>
+
+            <!-- กล่องที่ 2: ช่องกรอบข้อมูลด้านขวา -->
+            <div class="sidebar-box">
+                <h3>📋 ข้อมูลร้านค้าเกิดลาภ</h3>
+                <ul class="info-list">
+                    <li><strong>เวลาเปิด-ปิด:</strong> เปิดทุกวัน 08:00 - 20:00 น.</li>
+                    <li><strong>การจัดส่ง:</strong> จัดส่งด่วนทั่วประเทศ (ตัดรอบ 14:00 น.)</li>
+                    <li><strong>ช่องทางติดต่อ:</strong> โทร. 089-999-9999</li>
+                    <li><strong>Line Official:</strong> @kerdlapshop</li>
+                </ul>
+                <div class="info-highlight">
+                    🎁 <strong>โปรโมชั่นพิเศษ!</strong> ซื้อสินค้าครบ 500 บาทขึ้นไป จัดส่งฟรีทันทีพร้อมรับของแถมพิเศษ
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <p>© 2026 ร้านค้าเกิดลาภ (Kerdlap Shop) - สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <!-- สคริปต์การทำงานของตะกร้าสินค้า และคัดลอกโค้ด -->
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartCountEl = document.getElementById('cart-count');
+            const cartTotalEl = document.getElementById('cart-total-price');
+
+            cartCountEl.textContent = `${cart.length} ชิ้น`;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p style="color: #94A3B8; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</p>';
+                cartTotalEl.textContent = '฿0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <div>
+                            <strong>฿${item.price}</strong>
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})" title="ลบสินค้า">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsEl.innerHTML = html;
+            cartTotalEl.textContent = `฿${total.toLocaleString()}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('กรุณาเลือกสินค้าใส่ตะกร้าก่อนสั่งซื้อครับ');
+                return;
+            }
+            alert(`ขอบคุณที่อุดหนุน "ร้านค้าเกิดลาภ"!\nรายการสินค้าทั้งหมด ${cart.length} ชิ้น ยอดรวม ${document.getElementById('cart-total-price').textContent}`);
+            cart = [];
+            updateCartUI();
+        }
+
+        function copyCode(code) {
+            navigator.clipboard.writeText(code);
+            alert(`คัดลอกโค้ดส่วนลด "${code}" เรียบร้อยแล้ว! สามารถแจ้งโค้ดนี้ตอนสั่งซื้อได้เลยครับ`);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - ร้านค้าเกิดลาภ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1E6BB8;
+            --dark-blue: #12457A;
+            --light-blue: #3A8DDE;
+            --sky-accent: #E3F2FD;
+            --border-blue: #BBDEFB;
+            --bg-main: #F4F9FD;
+            --card-white: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-muted: #64748B;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-dark); line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #7CC4FA;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.15);
+        }
+        .logo-area h1 { font-size: 1.8rem; color: #FFFFFF; }
+        .logo-area p { font-size: 0.85rem; color: #D6EBFF; }
+
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: 0.3s; }
+        nav a:hover, nav a.active { background-color: #FFFFFF; color: var(--primary-blue); }
+
+        .page-header {
+            background: linear-gradient(to right, var(--sky-accent), #FFFFFF);
+            padding: 30px 5%;
+            border-bottom: 2px solid var(--border-blue);
+            text-align: center;
+        }
+        .page-header h2 { font-size: 1.9rem; color: var(--dark-blue); margin-bottom: 5px; }
+        .page-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .main-container {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .contact-form-section {
+            flex: 6;
+            background: var(--card-white);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-blue);
+            border-top: 4px solid var(--primary-blue);
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: var(--dark-blue);
+            border-left: 5px solid var(--primary-blue);
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 6px; color: var(--text-dark); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-blue);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); }
+
+        .btn-submit {
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-submit:hover { filter: brightness(1.06); }
+
+        .right-sidebar { flex: 4; display: flex; flex-direction: column; gap: 20px; }
+        .sidebar-box {
+            background: var(--card-white);
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+            border: 1px solid var(--border-blue);
+            border-top: 4px solid var(--primary-blue);
+        }
+        .sidebar-box h3 { color: var(--dark-blue); font-size: 1.2rem; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--sky-accent); }
+
+        .info-list { list-style: none; font-size: 0.95rem; }
+        .info-list li { margin-bottom: 14px; padding-left: 12px; border-left: 3px solid var(--primary-blue); }
+        .info-highlight { background-color: var(--sky-accent); border: 1px solid var(--border-blue); padding: 12px; border-radius: 6px; font-size: 0.9rem; color: var(--dark-blue); margin-top: 12px; }
+
+        footer { background-color: var(--dark-blue); color: #E3F2FD; text-align: center; padding: 25px 20px; margin-top: 50px; border-top: 4px solid #7CC4FA; font-size: 0.9rem; }
+
+        @media (max-width: 850px) {
+            .main-container { flex-direction: column; }
+            .right-sidebar { width: 100%; }
+            header { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>🛍️ ร้านค้าเกิดลาภ</h1>
+            <p>ศูนย์รวมสินค้าคุณภาพ ราคาเป็นกันเอง บริการประทับใจ</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html">สินค้าทั้งหมด</a></li>
+                <li><a href="promotions.html">โปรโมชั่น</a></li>
+                <li><a href="contact.html" class="active">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h2>ติดต่อร้านค้าเกิดลาภ</h2>
+        <p>สอบถามรายการสินค้า เช็กสต็อก หรือสั่งซื้อจำนวนมาก ติดต่อเราได้ทุกช่องทาง</p>
+    </section>
+
+    <div class="main-container">
+        <main class="contact-form-section">
+            <h3 class="section-title">✉️ ส่งข้อความสอบถาม / สั่งจองสินค้า</h3>
+            <form onsubmit="sendMessage(event)">
+                <div class="form-group">
+                    <label>ชื่อ - นามสกุล</label>
+                    <input type="text" placeholder="ระบุชื่อของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์ติดต่อกลับ</label>
+                    <input type="tel" placeholder="เช่น 089-999-9999" required>
+                </div>
+                <div class="form-group">
+                    <label>หัวข้อที่ต้องการติดต่อ</label>
+                    <select>
+                        <option>สอบถามรายการสินค้า / เช็กสต็อก</option>
+                        <option>สั่งซื้อสินค้าจำนวนมาก (ราคาส่ง)</option>
+                        <option>ติดตามสถานะการจัดส่ง</option>
+                        <option>ข้อเสนอแนะอื่นๆ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>รายละเอียดข้อความ</label>
+                    <textarea rows="4" placeholder="พิมพ์รายการสินค้าหรือคำถามที่ต้องการสอบถาม..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">ส่งข้อความถึงร้านค้า</button>
+            </form>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="sidebar-box">
+                <h3>📋 ข้อมูลร้านค้าเกิดลาภ</h3>
+                <ul class="info-list">
+                    <li><strong>เวลาเปิด-ปิด:</strong> เปิดทุกวัน 08:00 - 20:00 น.</li>
+                    <li><strong>การจัดส่ง:</strong> จัดส่งด่วนทั่วประเทศ (ตัดรอบ 14:00 น.)</li>
+                    <li><strong>ช่องทางติดต่อ:</strong> โทร. 089-999-9999</li>
+                    <li><strong>Line Official:</strong> @kerdlapshop</li>
+                    <li><strong>Facebook:</strong> ร้านค้าเกิดลาภ ของกินของใช้ครบวงจร</li>
+                </ul>
+                <div class="info-highlight">
+                    🎁 <strong>โปรโมชั่นพิเศษ!</strong> ซื้อสินค้าครบ 500 บาทขึ้นไป จัดส่งฟรีทันทีพร้อมรับของแถมพิเศษ
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 ร้านค้าเกิดลาภ (Kerdlap Shop) - สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <script>
+        function sendMessage(e) {
+            e.preventDefault();
+            alert('ส่งข้อความถึง "ร้านค้าเกิดลาภ" เรียบร้อยแล้ว! ทางร้านจะรีบติดต่อกลับโดยเร็วที่สุดครับ');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

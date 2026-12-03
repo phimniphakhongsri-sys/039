@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าทั้งหมด (160 รายการ) - ร้านค้าเกิดลาภ</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้าไลบรารี html5-qrcode สำหรับสแกนบาร์โค้ดผ่านกล้อง -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <style>
+        /* ตั้งค่าโทนสีฟ้า - ขาว สะอาดตา ทันสมัย */
+        :root {
+            --primary-blue: #1E6BB8;     /* สีฟ้าน้ำเงินหลัก */
+            --dark-blue: #12457A;        /* สีฟ้าเข้ม สำหรับไล่เฉดและส่วนท้าย */
+            --light-blue: #3A8DDE;       /* สีฟ้าสว่าง สำหรับ Hover */
+            --sky-accent: #E3F2FD;       /* สีฟ้าอ่อนพาสเทล สำหรับกล่องไฮไลท์ */
+            --border-blue: #BBDEFB;      /* สีเส้นขอบฟ้าอ่อน */
+            --bg-main: #F4F9FD;          /* สีพื้นหลังขาวอมฟ้าสบายตา */
+            --card-white: #FFFFFF;       /* สีขาวบริสุทธิ์สำหรับกล่องข้อมูล */
+            --text-dark: #1F2937;        /* สีตัวอักษรหลัก */
+            --text-muted: #64748B;       /* สีตัวอักษรรอง */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ส่วนหัวเว็บไซต์ (Header) */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #7CC4FA;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.15);
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-area p {
+            font-size: 0.85rem;
+            color: #D6EBFF;
+        }
+
+        /* เมนูนำทาง */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: #FFFFFF;
+            color: var(--primary-blue);
+        }
+
+        /* แถบหัวข้อหน้าสินค้าทั้งหมด */
+        .page-header {
+            background: linear-gradient(to right, var(--sky-accent), #FFFFFF);
+            padding: 30px 5%;
+            border-bottom: 2px solid var(--border-blue);
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 1.9rem;
+            color: var(--dark-blue);
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* โครงสร้างหลัก แบ่งซ้าย (สินค้า) และ ขวา (ตะกร้า + กรอบข้อมูล) */
+        .main-container {
+            max-width: 1280px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        /* ฝั่งซ้าย: รายการสินค้า (70%) */
+        .product-section {
+            flex: 7;
+        }
+
+        /* แถบค้นหาและปุ่มเลือกหมวดหมู่ */
+        .filter-bar {
+            background: var(--card-white);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-blue);
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(30, 107, 184, 0.06);
+        }
+
+        .search-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border-blue);
+            background-color: var(--bg-main);
+            color: var(--dark-blue);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .search-box {
+            padding: 7px 14px;
+            border: 1px solid var(--border-blue);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            outline: none;
+            width: 220px;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .btn-scan-barcode {
+            padding: 7px 15px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: #FFFFFF;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(30, 107, 184, 0.25);
+        }
+
+        .btn-scan-barcode:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+            border: 1px solid var(--border-blue);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(30, 107, 184, 0.16);
+            border-color: var(--primary-blue);
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(18, 69, 122, 0.88);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            z-index: 2;
+        }
+
+        /* กรอบใส่รูปสินค้า (คลิกได้เพื่อขยายดูรูปใหญ่) */
+        .product-img-box {
+            width: 100%;
+            height: 240px;
+            background-color: #FFFFFF;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--sky-accent);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.06);
+        }
+
+        /* ป้ายบอกให้คลิกดูรูปใหญ่เมื่อนำเมาส์วาง */
+        .zoom-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(30, 107, 184, 0.85);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .product-img-box:hover .zoom-hint {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .product-barcode-text {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--primary-blue);
+            background-color: var(--sky-accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--light-blue);
+        }
+
+        /* ฝั่งขวา: แถบด้านข้าง (30%) ประกอบด้วย ตะกร้าสินค้า และ กรอบข้อมูล */
+        .right-sidebar {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar-box {
+            background: var(--card-white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(30, 107, 184, 0.08);
+            border: 1px solid var(--border-blue);
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .sidebar-box h3 {
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--sky-accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ส่วนตะกร้าสินค้าด้านขวา */
+        .cart-badge {
+            background-color: var(--sky-accent);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-blue);
+        }
+
+        .cart-items-list {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-blue);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-remove {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 7px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark-blue);
+            padding-top: 10px;
+            border-top: 2px solid var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            color: #FFFFFF;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(30, 107, 184, 0.25);
+        }
+
+        .btn-checkout:hover {
+            filter: brightness(1.06);
+        }
+
+        /* ส่วนกรอบข้อมูลร้านค้าด้านขวา */
+        .info-list {
+            list-style: none;
+            font-size: 0.92rem;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .info-highlight {
+            background-color: var(--sky-accent);
+            border: 1px solid var(--border-blue);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--dark-blue);
+            margin-top: 10px;
+        }
+
+        /* ================= หน้าต่าง Modal ขยายรูปสินค้า & สแกนบาร์โค้ด ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: 14px;
+            max-width: 520px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-top: 5px solid var(--primary-blue);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #F1F5F9;
+            color: #334155;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .modal-img-wrapper {
+            width: 100%;
+            height: 340px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--sky-accent);
+        }
+
+        .modal-img-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .modal-tag {
+            display: inline-block;
+            background: var(--sky-accent);
+            color: var(--primary-blue);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .modal-footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-top: 12px;
+            border-top: 1px solid var(--sky-accent);
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .modal-btn-cart {
+            padding: 10px 22px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-btn-cart:hover {
+            background: var(--light-blue);
+        }
+
+        /* สไตล์เฉพาะสำหรับกล่องสแกนบาร์โค้ด */
+        #barcode-reader {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px dashed var(--border-blue);
+            background: #F8FAFC;
+            margin-bottom: 14px;
+            min-height: 220px;
+        }
+
+        .manual-barcode-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .manual-barcode-input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1px solid var(--border-blue);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .manual-barcode-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .scan-status-box {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--sky-accent);
+            color: var(--dark-blue);
+            border: 1px solid var(--border-blue);
+            text-align: center;
+        }
+
+        .scan-status-box.success {
+            background: #DCFCE7;
+            color: #166534;
+            border-color: #86EFAC;
+        }
+
+        .scan-status-box.error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border-color: #FCA5A5;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer) */
+        footer {
+            background-color: var(--dark-blue);
+            color: #E3F2FD;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            border-top: 4px solid #7CC4FA;
+            font-size: 0.9rem;
+        }
+
+        /* รองรับหน้าจอมือถือ */
+        @media (max-width: 850px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .right-sidebar {
+                width: 100%;
+                position: static;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .modal-img-wrapper {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header>
+        <div class="logo-area">
+            <h1>🛍️ ร้านค้าเกิดลาภ</h1>
+            <p>ศูนย์รวมสินค้าคุณภาพ ราคาเป็นกันเอง บริการประทับใจ</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="products.html" class="active">สินค้าทั้งหมด</a></li>
+                <li><a href="promotions.html">โปรโมชั่น</a></li>
+                <li><a href="contact.html">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- หัวข้อหน้าสินค้าทั้งหมด -->
+    <section class="page-header">
+        <h2>สินค้าทั้งหมดของร้านค้าเกิดลาภ</h2>
+        <p>คลิกที่รูปภาพเพื่อดูภาพขยาย กดเพิ่มลงตะกร้า หรือใช้กล้องสแกนบาร์โค้ดบนฉลากสินค้าได้ทันที</p>  
+    </section>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <div class="main-container">
+        
+        <!-- ฝั่งซ้าย: รายการสินค้าทั้งหมด -->
+        <main class="product-section">
+            
+            <!-- แถบเลือกหมวดหมู่และค้นหา -->
+            <div class="filter-bar">
+                <div class="search-row">
+                    <span class="filter-label" id="productCountLabel">📂 เลือกหมวดหมู่สินค้า:</span>
+                    <div class="search-actions">
+                        <input type="text" class="search-box" id="searchInput" onkeyup="renderProducts()" placeholder="🔍 ค้นหาชื่อหรือบาร์โค้ด...">
+                        <button type="button" class="btn-scan-barcode" onclick="openBarcodeScanner()">📷 สแกนบาร์โค้ด</button>
+                    </div>
+                </div>
+                <div class="category-buttons">
+                    <button class="cat-btn active" onclick="setCategory('all', this)">ทั้งหมด</button>
+                    <button class="cat-btn" onclick="setCategory('fresh', this)">ของสด (20)</button>
+                    <button class="cat-btn" onclick="setCategory('construction', this)">อุปกรณ์ก่อสร้าง (19)</button>
+                    <button class="cat-btn" onclick="setCategory('dryfood', this)">อาหารแห้ง (15)</button>
+                    <button class="cat-btn" onclick="setCategory('condiment', this)">เครื่องปรุง (20)</button>
+                    <button class="cat-btn" onclick="setCategory('drink', this)">เครื่องดื่ม (20)</button>
+                    <button class="cat-btn" onclick="setCategory('snack', this)">ขนมอื่นๆ (20)</button>
+                    <button class="cat-btn" onclick="setCategory('medicine', this)">ยาอื่นๆ (20)</button>
+                    <button class="cat-btn" onclick="setCategory('cream', this)">ครีม (20)</button>
+                </div>
+            </div>
+
+            <!-- พื้นที่สำหรับแสดงการ์ดสินค้า -->
+            <div class="product-grid" id="productGrid"></div>
+
+        </main>
+
+        <!-- ฝั่งขวา: ตะกร้าสินค้า และ กรอบข้อมูลร้านค้า -->
+        <aside class="right-sidebar">
+            
+            <!-- กล่องที่ 1: รูปตะกร้าเพิ่มสินค้า -->
+            <div class="sidebar-box">
+                <h3>
+                    <span>🛒 ตะกร้าสินค้าของคุณ</span>
+                    <span class="cart-badge" id="cart-count">0 ชิ้น</span>
+                </h3>
+                
+                <div class="cart-items-list" id="cart-items">
+                    <p style="color: #94A3B8; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</p>
+                </div>
+
+                <div class="cart-total">
+                    <span>ยอดรวมทั้งหมด:</span>
+                    <span id="cart-total-price">฿0</span>
+                </div>
+
+                <button class="btn-checkout" onclick="checkout()">สั่งซื้อสินค้า</button>
+            </div>
+
+            <!-- กล่องที่ 2: ช่องกรอบข้อมูลด้านขวา -->
+            <div class="sidebar-box">
+                <h3>📋 ข้อมูลร้านค้าเกิดลาภ</h3>
+                <ul class="info-list">
+                    <li><strong>เวลาเปิด-ปิด:</strong> เปิดทุกวัน 08:00 - 20:00 น.</li>
+                    <li><strong>การจัดส่ง:</strong> จัดส่งด่วนทั่วประเทศ (ตัดรอบ 14:00 น.)</li>
+                    <li><strong>ช่องทางติดต่อ:</strong> โทร. 089-999-9999</li>
+                    <li><strong>Line Official:</strong> @kerdlapshop</li>
+                </ul>
+                <div class="info-highlight">
+                    🎁 <strong>โปรโมชั่นพิเศษ!</strong> ซื้อสินค้าครบ 500 บาทขึ้นไป จัดส่งฟรีทันทีพร้อมรับของแถมพิเศษ
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- หน้าต่าง Modal แสดงรูปภาพขยายใหญ่เมื่อคลิกที่รูปสินค้า -->
+    <div class="modal-overlay" id="productModal" onclick="closeModalOnBg(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeProductModal()" title="ปิดหน้าต่าง">✕</button>
+            <div class="modal-img-wrapper">
+                <img id="modalImg" src="" alt="รูปสินค้าขยาย">
+            </div>
+            <div class="modal-body">
+                <span class="modal-tag" id="modalTag">หมวดหมู่</span>
+                <h3 class="modal-title" id="modalName">ชื่อสินค้า</h3>
+                <p class="modal-desc" id="modalDesc">รายละเอียดสินค้า</p>
+                <div class="modal-footer-row">
+                    <span class="modal-price" id="modalPrice">฿0</span>
+                    <button class="modal-btn-cart" id="modalAddBtn">🛒 เพิ่มลงตะกร้า</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่าง Modal สแกนบาร์โค้ดบนฉลากสินค้า -->
+    <div class="modal-overlay" id="barcodeModal" onclick="closeScannerOnBg(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeBarcodeScanner()" title="ปิดหน้าต่างสแกน">✕</button>
+            <div class="modal-body">
+                <span class="modal-tag">📷 ระบบสแกนบาร์โค้ดฉลากสินค้า</span>
+                <h3 class="modal-title">ส่องบาร์โค้ดหน้ากล้องเพื่อเพิ่มลงตะกร้า</h3>
+                <p class="modal-desc">รองรับบาร์โค้ดมาตรฐาน EAN-13 / UPC / Code-128 หรือใช้เครื่องยิงบาร์โค้ด/พิมพ์รหัสด้วยตนเองด้านล่าง</p>
+                
+                <!-- พื้นที่แสดงภาพจากกล้อง -->
+                <div id="barcode-reader"></div>
+
+                <!-- ช่องกรอกรหัสบาร์โค้ดหรือรับค่าจากเครื่องยิงบาร์โค้ด -->
+                <div class="manual-barcode-row">
+                    <input type="text" id="manualBarcodeInput" class="manual-barcode-input" placeholder="พิมพ์หรือยิงรหัสบาร์โค้ด เช่น 885000100001" onkeydown="if(event.key==='Enter') handleBarcodeDetected(this.value)">
+                    <button type="button" class="modal-btn-cart" style="padding: 8px 16px; font-size: 0.9rem;" onclick="handleBarcodeDetected(document.getElementById('manualBarcodeInput').value)">เพิ่มสินค้า</button>
+                </div>
+
+                <!-- กล่องแจ้งเตือนผลการสแกน -->
+                <div class="scan-status-box" id="scanStatusBox">
+                    พร้อมสแกน... นำฉลากบาร์โค้ดมาจ่อในกรอบกล้อง
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <p>© 2026 ร้านค้าเกิดลาภ (Kerdlap Shop) - สงวนลิขสิทธิ์</p>
+    </footer>
+
+    <!-- สคริปต์ฐานข้อมูลสินค้า, ระบบสแกนบาร์โค้ด, ระบบขยายรูป และตะกร้าสินค้า -->
+    <script>
+        const rawProductsData = [
+            // ================= 1. หมวดของสด (20 รายการ) =================
+            { cat: 'fresh', tag: 'ของสด', name: 'ไข่ไก่สดฟาร์ม เบอร์ 1 (แผง 30 ฟอง)', desc: 'ไข่ไก่สดใหม่จากฟาร์มทุกวัน ฟองโต ไข่แดงสวย', price: 135, img: 'image/144.png' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ลูกชิ้นหมู ตรา โฮเด้ง', desc: 'เนื้อเด้งๆ อร่อยมากก เหมาะสำหรับต้ม ทอด ปิ้งย่าง', price: 60, img: 'image/78.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'หมูสามชั้น 1 ถาด', desc: 'สีแดงสด เนื้อไม่ยุ่ย และสดใหม่ทุกวัน', price: 80, img: 'image/456.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'หมูเนื้อแดงสดอนามัย 1 ถาด', desc: 'เนื้อหมูสดสะอาด ปลอดภัยจากสารเร่งเนื้อแดง', price: 80, img: 'image/998.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ปลานิลแดดเดียว 1 ถุง 3-4 ตัว', desc: 'เค็มพอดี ไม่เค็มจนเกินไป', price: 30, img: 'image/77.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'น้ำพริกแกงเผ็ด', desc: 'แกงหรือผัดก็อร่อยรสชาติไม่เพี้ยน', price: 10, img: 'image/34.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'น้ำพริกแกงเขียวหวาน', desc: 'เอาไปแกงเขียวหวานอร่อยมาก ไม่ใส่สีเขียวนะ', price: 10, img: 'image/89.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'หมูยอ หมูดี', desc: 'อร่อยมาก จะเอาไปยำหรือใส่กับต้มก็ได้', price: 42, img: 'image/43.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ลูกชิ้นปลาระเบิด 1 แพ็ค', desc: 'อร่อย ทอดแล้วกรอบนอกนุ่มใน', price: 70, img: 'image/12.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ไส้กรอกหมูรมควันหนังกรอบ 500 กรัม', desc: 'เนื้อหมูแน่น หนังกรอบกรุบ หอมกลิ่นรมควัน ทอดหรือนึ่งอร่อย', price: 80, img: 'image/342.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'หมูบด 1 ถาด', desc: 'บดละเอียดกำลังดี มันน้อย ทำแกงจืดหรือผัดกะเพราอร่อย', price: 60, img: 'image/00.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'น้ำพริกแกงส้ม', desc: 'เผ็ดกำลังดี', price: 10, img: 'image/900.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ปลาทู 1 ถาด 2 ตัว', desc: 'อร่อยมาก ทอดแล้วหอมไป 3 บ้าน 8 บ้าน', price: 40, img: 'image/88.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ไก่ยอ 1 แท่งยาว', desc: 'อร่อยเหมาะกับยำหรือนึ่งก็อร่อย', price: 45, img: 'image/40.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ปลากุแลเค็ม', desc: 'ทอดอร่อย ยิ่งกรอบยิ่งอร่อย', price: 30, img: 'image/76.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ลูกชิ้นเนื้อ 1 ถุง', desc: 'อร่อย แป้งน้อย จะนึ่งหรือย่างก็อร่อย', price: 60, img: 'image/95.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'ต้นหอมผักชี 1 กำ', desc: 'ไม่เหี่ยว สดใหม่', price: 10, img: 'image/87.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'คะน้า 1 กำ', desc: 'สดใหม่ ไม่เป็นรู ไม่เหม็นเขียว', price: 10, img: 'image/13.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'กระเทียม 1 ถุง', desc: 'สดใหม่ ไม่เป็นรา', price: 10, img: 'image/16.jpg' },
+            { cat: 'fresh', tag: 'ของสด', name: 'พริกขี้หนูสวน 1 ถุง', desc: 'สดใหม่ไม่มีช้ำ', price: 10, img: 'image/55.jpg' },
+
+            // ================= 2. หมวดอุปกรณ์ก่อสร้าง =================
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ค้อนหงอนด้ามไฟเบอร์อย่างดี', desc: 'หัวเหล็กกล้าแข็งแรง ทนทาน ด้ามจับกันลื่นกระชับมือ', price: 160, img: 'image/954.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ไขควงปากแฉก ', desc: 'เหล็กชุบแข็งคุณภาพสูง ด้ามหุ้มฉนวนกันไฟฟ้า', price: 195, img: 'image/878.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'สีสเปรย์ (กระป๋อง)', desc: 'สีมันเงา ', price: 70, img: 'image/887.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ตลับเมตรหุ้มยางอย่างดี ยาว 5 เมตร', desc: 'แถบวัดเคลือบไนลอน ตัวเลขคมชัด แข็งแรงไม่หักงอง่าย', price: 85, img: 'image/54.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ทินเนอร์แบบขวด', desc: 'ล้างสีออกได้สบาย ', price: 60, img: 'image/895.jpeg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'แลคเกอร์แบบขวด', desc: 'ทาไม้เงามัน', price: 60, img: 'image/522.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ท่อต่องอ pvc', desc: 'เเข็งแรง ทนทาน', price: 40, img: 'image/875.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ตะปูขนาด 2 นิ้ว ', desc: 'เหล็กเหนียวชุบกันสนิม ปลายแหลมคม ตอกง่ายไม่งอ', price: 55, img: 'image/784.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ใบเลื่อยตัดหญ้า', desc: 'ฟันเลื่อยคมกริบ ตัดหญ้าได้รวดเร็ว ทุ่นแรง ', price: 150, img: 'image/022.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ใบเลื้อยตัดท่อ', desc: 'ทุนแรง จิ๋วแต่แจ๋ว', price: 20, img: 'image/458.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'กาวทาท่อนํ้าไทย', desc: 'ติดหนึบ ทนทาน', price: 70, img: 'image/555.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ท่อพีวีซีสีฟ้า ขนาด 4 หุน ยาว 2 เมตร ', desc: 'เหนียวทนทาน รับแรงดันน้ำประปาได้ดี ไม่กรอบแตกง่าย', price: 70, img: 'image/444.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ท่อพีวีซีสีฟ้า ขนาด 6 หุน ยาว 2 เมตร', desc: 'เหนียวทนทาน รับแรงดันน้ำประปาได้ดี ไม่กรอบแตกง่าย', price: 80, img: 'image/666.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'เทปพันเกลียว ', desc: 'เทปเหนียว ไม่รุย ไม่หลุดง่าย', price: 30, img: 'image/855.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ถุงมือผ้า', desc: 'ป้องกันการบาดและลื่นไถล ระบายอากาศได้ดี ใส่ทำงานช่างสบาย', price: 20, img: 'image/82.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'เกรียงฉาบปูนสแตนเลส ด้ามไม้ขัดเรียบ', desc: 'ใบมีดสแตนเลสไม่เป็นสนิม ยืดหยุ่นดี ฉาบปูนเรียบเนียนสวย', price: 60, img: 'image/854.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'รองเท้าบูต', desc: 'ป้องกันเศษต่างๆทิ่มเท้า', price: 135, img: 'image/554.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'ก๊อกน้ำบอลวาล์วทองเหลืองแท้ ขนาด 1/2 นิ้ว', desc: 'เปิด-ปิดลื่นไม่ติดขัด ไม่เป็นสนิม ทนแรงดันน้ำสูง', price: 90, img: 'image/33.jpg' },
+            { cat: 'construction', tag: 'อุปกรณ์ก่อสร้าง', name: 'เชือกใยยักษ์ กก.120', desc: 'ทนทาน ไม่ขาดง่าย', price: 120, img: 'image/04.jpg' },
+
+            // ================= 3. หมวดอาหารแห้ง =================
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ข้าวหอมมะลิคัดพิเศษ ตราฉัตร 5 กก.', desc: 'ข้าวหอมมะลิใหม่ต้นฤดู หุงขึ้นหม้อ นุ่มหอมอร่อย', price: 185, img: 'image/56.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'บะหมี่กึ่งสำเร็จรูป รสต้มยำกุ้ง ', desc: 'เส้นเหนียวนุ่ม น้ำซุปเข้มข้นถึงเครื่องต้มยำ', price: 7, img: 'image/222.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'บะหมี่กึ่งสำเร็จรูป รสหมูสับ ', desc: 'เส้นเหนียวนุ่ม น้ำซุปเข้มข้นถึงเครื่องหมูสับ หอมๆ', price: 7, img: 'image/334.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'วุ้นเส้น ตราต้นสน แบบแห้ง', desc: 'เส้นใสเหนียวนุ่ม ไม่เละง่าย เหมาะทำยำและสุกี้', price: 15, img: 'image/566.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ปลากระป๋องสามแม่ครัว', desc: 'เนื้อปลาชิ้นโต ซอสมะเขือเทศเข้มข้น พร้อมทานทันที', price: 30, img: 'image/457.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ปลากระป๋องโรซ่า ', desc: 'เนื้อปลาชิ้นโต ซอสมะเขือเทศเข้มข้น พร้อมทานทันที', price: 30, img: 'image/857.png' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'เห็ดหอมแห้ง', desc: 'ดอกหนา กลิ่นหอมเฉพาะตัว ต้มซุปหรือผัดผักหอมอร่อย', price: 20, img: 'image/59.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ข้าวเหนียวเขี้ยวงูคัดพิเศษ 1ถุง', desc: 'เมล็ดเรียวยาว นึ่งสุกแล้วนุ่มหนึบ ไม่แข็งตัวง่าย', price: 50, img: 'image/36.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'โจ๊กคัพ รสหมูสับ', desc: 'กลิ่นหอมออร่อย', price: 20, img: 'image/08.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'มาม่า ok รสชาติ กุ้งซอสเผ็ด ', desc: 'รสชาติอร่อย ', price: 16, img: 'image/09.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ข้าวตราส้ม 15 กก. ', desc: 'อร่อย หุงแล้วขึ้นหม้อ', price: 320, img: 'image/05.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'ข้าวเบญจรงค์ 5 กก.', desc: ' หุงเมล็ดสวย', price: 135, img: 'image/06.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'มาม่า แบบกระปุก รสต้มโคล้ง .', desc: 'กลิ่นหอมอร่อย', price: 20, img: 'image/07.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'โอวัลตินแบบซอง 1 ซอง ', desc: 'อร่อยกินหอมลงตัว', price: 5, img: 'image/70.jpg' },
+            { cat: 'dryfood', tag: 'อาหารแห้ง', name: 'กาแฟเนส ซองสีเขียว 1 ซอง', desc: 'อร่อยหอมจากเมล็ดกาแฟ', price: 49, img: 'image/564.jpg' },
+
+            // ================= 4. หมวดเครื่องปรุง =================
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำมันพืชถั่วเหลือง ตราองุ่น 1 ลิตร', desc: 'ผลิตจากถั่วเหลืองแท้ 100% ทอดกรอบ ผัดหอมอร่อย', price: 55, img: 'image/66.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'พริกไทยป่นแท้ ตราไร่ทิพย์', desc: 'เครื่องเทศเมล็ดพริกไทยแท้ กลิ่นหอมฉุน ปรุงอาหารอร่อย', price: 15, img: 'image/099.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำปลาแท้หมักธรรมชาติ	ตราทิพรส 700 มล.', desc: 'หอมกลมกล่อม ไม่เค็มโดด เพิ่มรสชาติให้อาหารทุกจาน', price: 40, img: 'image/35.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซอสหอยนางรมสูตรเข้มข้นตราแม่ครัว 600 กรัม', desc: 'ผลิตจากหอยนางรมแท้ ผัดผัก หมักเนื้อ หอมอร่อยเข้มข้น', price: 45, img: 'image/84.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำตาลทรายขาวบริสุทธิ์ตรามิตรผล ขนาด 1 กก.', desc: 'เกล็ดขาวสะอาด ละลายง่าย ใช้ปรุงอาหารและทำเบเกอรี่', price: 26, img: 'image/990.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'เกลือป่นปรุงอาหารเสริมไอโอดีน ตราปรุงทิพย์ 500 กรัม', desc: 'เกลือบริสุทธิ์เม็ดละเอียด สะอาด ปลอดภัยต่อสุขภาพ', price: 15, img: 'image/83.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซอสพริกศรีราชาสูตรเผ็ดกลาง 500 กรัม', desc: 'เข้มข้นจากพริกสดแท้ จิ้มของทอด ไข่เจียว หรือหอยทอดอร่อย', price: 35, img: 'image/75.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซีอิ๊วขาวสูตร 1 หมักธรรมชาติ 700 มล.', desc: 'หมักจากถั่วเหลืองชั้นดี หอมกลิ่นซีอิ๊วแท้ เหยาะหรือผัดก็อร่อย', price: 50, img: 'image/999.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ผงปรุงรสหมูสูตรกลมกล่อม 425 กรัม', desc: 'ทำจากเนื้อหมูและเครื่องเทศแท้ ต้ม ผัด แกง ทอด อร่อยครบรส', price: 63, img: 'image/778.png' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำส้มสายชูกลั่น 5% ขวดใหญ่ตราอสร. 700 มล.', desc: 'ใสสะอาด เปรี้ยวกลมกล่อม ใช้ทำน้ำจิ้มหรือปรุงก๋วยเตี๋ยว', price: 22, img: 'image/005.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซอสมะเขือเทศเข้มข้น ขวด 600 กรัม', desc: 'ผลิตจากมะเขือเทศสุกแท้ 100% ไม่เจือสี ทานคู่ของทอดอร่อย', price: 20, img: 'image/65.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซอสปรุงรสอาหารฝาเขียว 600 มล.', desc: 'หอมกลิ่นถั่วเหลืองหมักธรรมชาติ เพิ่มความกลมกล่อมทุกเมนูผัด', price: 39, img: 'image/52.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'ซีอิ๊วดำหวานสูตรโบราณ 500 กรัม', desc: 'สีสวยเข้มข้น หวานหอม ใช้ทำไข่พะโล้ ผัดซีอิ๊ว หรือจิ้มข้าวมันไก่', price: 34, img: 'image/80.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำจิ้มสุกี้สูตรกวางตุ้ง งาขาวคั่ว 350 กรัม', desc: 'รสชาติเข้มข้น ครบรสเปรี้ยวหวานเผ็ด หอมกลิ่นงาขาวคั่ว', price: 45, img: 'image/74.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำตาลปี๊บมะพร้าวแท้ 100%  1 กก.', desc: 'หอมหวานละมุน ไม่ผสมแป้ง ใช้ทำส้มตำ ยำ หรือขนมไทย', price: 48, img: 'image/97.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'เครื่องพะโล้', desc: 'เครื่องเทศอบแห้งหอมกรุ่น ต้มพะโล้ได้ง่ายๆ', price: 10, img: 'image/664.jpg' },
+            { cat: 'condiment', tag: 'เครื่องปรุง', name: 'น้ำมะขามเปียกเข้มข้นพร้อมปรุง 400 กรัม', desc: 'เปรี้ยวธรรมชาติ สะอาด ไร้เมล็ด ใช้ทำแกงส้ม ต้มยำ หรือผัดไทย', price: 32, img: 'image/02.jpg' },
+
+            // ================= 5. หมวดเครื่องดื่ม =================
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำดื่มสะอาด ตราคริสตัล (600 มล.)', desc: 'น้ำดื่มบริสุทธิ์ผ่านระบบกรองมาตรฐาน สดชื่นทุกขวด', price: 10, img: 'image/53.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำผึ้งแท้ 100% ตราดอยคำ 770 มล.', desc: 'หวานหอมธรรมชาติ ชงผสมน้ำมะนาวหรือเครื่องดื่มร้อนเย็น', price: 199, img: 'image/455.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'นมโคสดแท้ 100% UHT รสจืด ', desc: 'แคลเซียมสูง อร่อยมีประโยชน์ ดื่มได้ทุกเพศทุกวัย', price: 10, img: 'image/60.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำส้มสายน้ำผึ้งขนาด 1 ลิตร', desc: 'เปรี้ยวหวานลงตัว วิตามินซีสูง แช่เย็นดื่มสดชื่น', price: 20, img: 'image/090.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'ชาเขียวรสน้ำผึ้งผสมมะนาว โออิชิ ', desc: 'ชงจากยอดใบชาแท้ หอมสดชื่น ดับกระหายคลายร้อน', price: 15, img: 'image/23.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำอัดลม โค๊ก ขนาด 1.25 ลิตร ', desc: 'ซ่าสะใจ เติมความสดชื่นในมื้ออาหารและงานเลี้ยง', price: 32, img: 'image/340.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'นมถั่วเหลืองสูตรต้นตำรับแล็ตตาซอย', desc: 'โปรตีนจากถั่วเหลืองเต็มเมล็ด อิ่มอร่อยอยู่ท้องทุกเวลา', price: 15, img: 'image/14.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำมะพร้าวน้ำหอมแท้ 100% 	ตราเมจิ', desc: 'หวานหอมธรรมชาติ ไม่เติมน้ำตาล เกลือแร่ธรรมชาติสูง', price: 20, img: 'image/64.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'ผงชาไทยสูตรเข้มข้นต้นตำรับ 400 กรัม', desc: 'หอมกลิ่นชาแท้ ชงชาเย็น ชาดำเย็น หรือชามะนาวได้รสเข้มข้น', price: 50, img: 'image/73.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำเก๊กฮวยผสมหล่อฮังก๊วย ', desc: 'หอมเย็นชื่นใจ ดับร้อนแก้กระหาย หวานน้อยดีต่อสุขภาพ', price: 10, img: 'image/899.png' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำเบอรี่ผสมผลไม้รวม ', desc: 'อุดมด้วยไลโคปีนและวิตามินเอ บำรุงผิวพรรณและสายตา', price: 15, img: 'image/700.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'โซดาซ่าบริสุทธิ์ ขวด ', desc: 'ซ่าทนนาน ผสมน้ำหวาน น้ำผลไม้ หรือเครื่องดื่มเย็นชื่นใจ', price: 8, img: 'image/563.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'นมเปรี้ยวบีทาเก้น', desc: 'มีจุลินทรีย์โพรไบโอติก ช่วยระบบขับถ่าย เปรี้ยวหวานอร่อย', price: 10, img: 'image/10.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'เครื่องดื่มเกลือแร่สปอนเซอร์', desc: 'ชดเชยเหงื่อและเกลือแร่ที่สูญเสียหลังออกกำลังกาย รสเลมอน', price: 10, img: 'image/889.jpg' },
+            { cat: 'drink', tag: 'เครื่องดื่ม', name: 'น้ำหวานเข้มข้นกลิ่นสละ  เฮลูบอย ขวด 710 มล.', desc: 'หอมหวานสีแดงสด ผสมน้ำเย็นหรือน้ำโซดาทำน้ำแดงโซดา', price: 45, img: 'image/000.jpg' },
+                        // ================= 6. หมวดขนมอื่นๆ =================
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'มันฝรั่งแท้ เลย์ รสออริจินัล', desc: 'แผ่นบางกรอบ เคี้ยวเพลิน อร่อยจุใจขนาด 75 กรัม', price: 20, img: 'image/03.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'มันฝรั่งแท้ เลย์ รสสาหร่าย', desc: 'แผ่นบางกรอบ เคี้ยวเพลิน อร่อยจุใจขนาด 75 กรัม', price: 20, img: 'image/01.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'ถั่วลิสงอบกรอบเคลือบกะทิ ', desc: 'กรอบมัน เคี้ยวเพลิน หอมกลิ่นกะทิอบควันเทียน', price: 10, img: 'image/568.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'เยลลี่คาราจีแนนผสมน้ำผลไม้รวม', desc: 'หนึบหนับ หอมกลิ่นผลไม้ แช่เย็นยิ่งอร่อยชื่นใจ', price: 20, img: 'image/078.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'ข้าวเกรียบกุ้งแท้ทอดกรอบ ฮานามิ รสดั้งเดิม', desc: 'กรอบฟู หอมกลิ่นกุ้งและกระเทียมพริกไทย อร่อยเพลิน', price: 20, img: 'image/997.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'สาหร่ายทะเลอบกรอบ รสดั้งเดิม ', desc: 'อบกรอบไม่ทอด ไขมันต่ำ ทานเล่นหรือทานคู่ข้าวสวยก็อร่อย', price: 5, img: 'image/665.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'บิสกิตแท่งจิ้มครีมช็อกโกแลต', desc: 'บิสกิตกรอบแท่งยาว จุ่มครีมหวานมัน สนุกอร่อยทุกคำ', price: 5, img: 'image/5555.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'ทาโร่ปลาเส้น', desc: 'ทำจากเนื้อปลาทะเลบดปรุงรส เคี้ยวเพลิน มีโปรตีนสูง', price: 5, img: 'image/654.jpg' },
+            { cat: 'snack', tag: 'ขนมอื่นๆ', name: 'ขนมขาไก่รสเค็มและรสบาร์บีคิว (ถุงใหญ่)', desc: 'แท่งเล็กกรอบมัน เคี้ยวสนุก ทานเล่นได้ทั้งวัน', price: 25, img: 'image/769.jpg' },
+  
+            // ================= 7. หมวดยาอื่นๆ =================
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'ยาสามัญประจำบ้าน พาราเซตามอล (แผง 10 เม็ด)', desc: 'บรรเทาอาการปวด ลดไข้ ควรมีติดบ้านไว้เสมอ', price: 15 , img: 'image/18.jpg' },
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'ชุดปฐมพยาบาลเบื้องต้น & พลาสเตอร์ปิดแผล 1 อัน', desc: 'ปิดแผลสนิท ทนทาน', price: 1, img: 'image/886.jpg' },
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'ยาธาตุน้ำขาว แก้ปวดท้อง ท้องอืด 200 มล.', desc: 'ช่วยขับลม บรรเทาอาการจุกเสียด แน่นท้อง อาหารไม่ย่อย', price: 55, img: 'image/890.jpg' },
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'ผงเกลือแร่ ORS ชดเชยการเสียน้ำ ', desc: 'ละลายน้ำดื่มง่าย ฟื้นฟูร่างกายเมื่ออ่อนเพลียหรือท้องเสีย', price: 5, img: 'image/663.jpeg' },
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'ยาลดกรดและเคลือบกระเพาะอาหาร 240 มล.', desc: 'บรรเทาอาการแสบร้อนกลางอก กรดไหลย้อน และปวดท้องโรคกระเพาะ', price: 75, img: 'image/553.jpg' },
+            { cat: 'medicine', tag: 'ยาอื่นๆ', name: 'แอลกอฮอล์อนามัย 75% ', desc: 'ลดการสะสมของแบคทีเรีย แห้งไว ไม่เหนียวเหนอะหนะ พร้อมถนอมผิว', price: 69, img: 'image/785.jpg' },
+
+            // ================= 8. หมวดครีม =================
+            
+            { cat: 'cream', tag: 'ครีม', name: 'ครีมกันแดดKa', desc: 'ปกป้องผิวจากรังสี UVA/UVB คุมมัน กันน้ำ ไม่เป็นคราบ', price:25 , img: 'image/552.jpg' },
+            { cat: 'cream', tag: 'ครีม', name: 'โลชั่นบำรุงผิวกาย ', desc: 'ฟื้นฟูผิวแห้งกร้านให้กลับมาชุ่มชื้น กลิ่นหอมละมุน', price: 45, img: 'image/446.jpg' }
+];        
+
+
+
+
+// กำหนดรหัสบาร์โค้ดประจำสินค้าทุกรายการ (เช่น 885000100001, 885000100002 ...)
+        // หากสินค้าไหนมีบาร์โค้ดจริงบนฉลาก สามารถเพิ่ม barcode: 'เลขจริง' ในรายการด้านบนได้เลย
+        const productsData = rawProductsData.map((item, idx) => ({
+            ...item,
+            barcode: item.barcode || `8850001${String(idx + 1).padStart(5, '0')}`
+        }));
+
+        let cart = [];
+        let currentCategory = 'all';
+        let html5QrCode = null;
+        let lastScannedCode = '';
+        let lastScanTime = 0;
+
+        // สร้างการ์ดสินค้าทั้งหมด
+        function renderProducts() {
+            const gridEl = document.getElementById('productGrid');
+            const searchText = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            const filtered = productsData
+                .map((item, idx) => ({ ...item, originalIndex: idx }))
+                .filter(item => {
+                    const matchCat = (currentCategory === 'all' || item.cat === currentCategory);
+                    const matchSearch = item.name.toLowerCase().includes(searchText) || 
+                                        item.desc.toLowerCase().includes(searchText) ||
+                                        item.barcode.includes(searchText);
+                    return matchCat && matchSearch;
+                });
+
+            document.getElementById('productCountLabel').textContent = `📂 เลือกหมวดหมู่สินค้า (แสดง ${filtered.length} รายการ):`;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #64748B;">ไม่พบสินค้าที่ค้นหาครับ</p>';
+                return;
+            }
+
+            gridEl.innerHTML = filtered.map(item => `
+                <div class="product-card">
+                    <span class="category-tag">${item.tag}</span>
+                    <div class="product-img-box" onclick="openProductModal(${item.originalIndex})" title="คลิกเพื่อดูรูปขนาดใหญ่">
+                        <img src="${item.img}" 
+                             alt="${item.name}" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/300x300/E3F2FD/1E6BB8?text=ไม่พบรูป:+${encodeURIComponent(item.img)}';">
+                        <span class="zoom-hint">🔍 คลิกดูรูปใหญ่</span>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-name">${item.name}</h3>
+                            <span class="product-barcode-text">บาร์โค้ด: ${item.barcode}</span>
+                            <p class="product-desc">${item.desc}</p>
+                        </div>
+                        <div>
+                            <div class="product-price">฿${item.price.toLocaleString()}</div>
+                            <button class="btn-add-cart" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">
+                                🛒 เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= ระบบสแกนบาร์โค้ดบนฉลาก =================
+        function openBarcodeScanner() {
+            const modal = document.getElementById('barcodeModal');
+            const statusBox = document.getElementById('scanStatusBox');
+            document.getElementById('manualBarcodeInput').value = '';
+            statusBox.className = 'scan-status-box';
+            statusBox.textContent = 'กำลังเปิดกล้อง... กรุณาอนุญาตการเข้าถึงกล้องบนเบราว์เซอร์';
+            modal.classList.add('show');
+
+            if (typeof Html5Qrcode === 'undefined') {
+                statusBox.className = 'scan-status-box error';
+                statusBox.textContent = '⚠️ ไม่สามารถโหลดตัวอ่านกล้องได้ กรุณากรอกรหัสบาร์โค้ดด้านบนแทน';
+                return;
+            }
+
+            html5QrCode = new Html5Qrcode("barcode-reader");
+            const config = { fps: 10, qrbox: { width: 250, height: 140 } };
+
+            html5QrCode.start(
+                { facingMode: "environment" },
+                config,
+                (decodedText) => {
+                    const now = Date.now();
+                    if (decodedText === lastScannedCode && (now - lastScanTime) < 2000) {
+                        return;
+                    }
+                    lastScannedCode = decodedText;
+                    lastScanTime = now;
+                    handleBarcodeDetected(decodedText);
+                },
+                () => {}
+            ).then(() => {
+                statusBox.className = 'scan-status-box';
+                statusBox.textContent = '📷 กล้องพร้อมทำงาน! ส่องบาร์โค้ดบนฉลากให้อยู่ในกรอบ';
+            }).catch(() => {
+                statusBox.className = 'scan-status-box error';
+                statusBox.textContent = '⚠️ ไม่พบกล้องหรือไม่ได้รับอนุญาตเปิดกล้อง (สามารถพิมพ์/ยิงบาร์โค้ดในช่องด้านบนได้ทันที)';
+            });
+        }
+
+        function closeBarcodeScanner() {
+            const modal = document.getElementById('barcodeModal');
+            modal.classList.remove('show');
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => {
+                    html5QrCode.clear();
+                    html5QrCode = null;
+                }).catch(() => {
+                    html5QrCode = null;
+                });
+            }
+        }
+
+        function closeScannerOnBg(event) {
+            if (event.target.id === 'barcodeModal') {
+                closeBarcodeScanner();
+            }
+        }
+
+        // ตรวจสอบรหัสบาร์โค้ดที่สแกนได้และเพิ่มสินค้าลงตะกร้าทันที
+        function handleBarcodeDetected(code) {
+            const cleanCode = String(code || '').trim();
+            const statusBox = document.getElementById('scanStatusBox');
+            if (!cleanCode) return;
+
+            const foundProduct = productsData.find(item => item.barcode === cleanCode);
+
+            if (foundProduct) {
+                addToCart(foundProduct.name, foundProduct.price);
+                statusBox.className = 'scan-status-box success';
+                statusBox.innerHTML = `✅ <strong>พบบาร์โค้ด ${cleanCode}:</strong> เพิ่ม "${foundProduct.name}" (฿${foundProduct.price}) ลงตะกร้าแล้ว!`;
+                document.getElementById('manualBarcodeInput').value = '';
+            } else {
+                statusBox.className = 'scan-status-box error';
+                statusBox.innerHTML = `❌ <strong>ไม่พบสินค้ารหัสบาร์โค้ด:</strong> ${cleanCode} ในระบบร้านค้า`;
+            }
+        }
+
+        // เปิดหน้าต่างขยายรูปสินค้า
+        function openProductModal(index) {
+            const item = productsData[index];
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = item.img;
+            modalImg.alt = item.name;
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/400x400/E3F2FD/1E6BB8?text=ไม่พบรูป:+${encodeURIComponent(item.img)}`;
+            };
+
+            document.getElementById('modalTag').textContent = `${item.tag} • บาร์โค้ด: ${item.barcode}`;
+            document.getElementById('modalName').textContent = item.name;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalPrice').textContent = `฿${item.price.toLocaleString()}`;
+            
+            document.getElementById('modalAddBtn').onclick = function() {
+                addToCart(item.name, item.price);
+                closeProductModal();
+            };
+
+            document.getElementById('productModal').classList.add('show');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('show');
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target.id === 'productModal') {
+                closeProductModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeProductModal();
+                closeBarcodeScanner();
+            }
+        });
+
+        function setCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartCountEl = document.getElementById('cart-count');
+            const cartTotalEl = document.getElementById('cart-total-price');
+
+            cartCountEl.textContent = `${cart.length} ชิ้น`;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p style="color: #94A3B8; text-align: center; padding: 20px 0;">ยังไม่มีสินค้าในตะกร้า</p>';
+                cartTotalEl.textContent = '฿0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <div>
+                            <strong>฿${item.price.toLocaleString()}</strong>
+                            <button class="cart-item-remove" onclick="removeFromCart(${index})" title="ลบสินค้า">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsEl.innerHTML = html;
+            cartTotalEl.textContent = `฿${total.toLocaleString()}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('กรุณาเลือกสินค้าใส่ตะกร้าก่อนสั่งซื้อครับ');
+                return;
+            }
+            alert(`ขอบคุณที่อุดหนุน "ร้านค้าเกิดลาภ"!\nรายการสินค้าทั้งหมด ${cart.length} ชิ้น ยอดรวม ${document.getElementById('cart-total-price').textContent}`);
+            cart = [];
+            updateCartUI();
+        }
+
+        // โหลดสินค้าทั้งหมดทันทีเมื่อเปิดหน้าเว็บ
+        renderProducts();
+    </script>
+
+</body>
+</html>
